@@ -270,6 +270,7 @@ ul {
 }
 
 .nav-logo-text em {
+  margin-left: 0.4em;
   font-style: normal;
   color: var(--gold-dark);
   font-weight: 600;
@@ -304,7 +305,7 @@ ul {
   align-items: center;
   gap: 8px;
   background: var(--gold-grad);
-  color: var(--ink-900) !important;
+  color: #fff !important;
   font-weight: 700 !important;
   font-size: 14.5px !important;
   padding: 10px 22px !important;
@@ -313,6 +314,8 @@ ul {
 }
 
 .nav-cta:hover {
+  color: #fff !important;
+  background: var(--gold-grad);
   transform: translateY(-2px);
   box-shadow: 0 8px 28px rgba(224, 186, 44, 0.45);
 }
@@ -452,7 +455,7 @@ ul {
   justify-content: center;
   gap: 9px;
   background: #FFFFFF;
-  color: #E0BA2C !important;
+  color: var(--gold-dark) !important;
   /* Light background -> #E0BA2C (gold) text */
   font-weight: 700;
   font-size: 15px;
@@ -465,7 +468,7 @@ ul {
 }
 
 .btn-solid-white i {
-  color: #E0BA2C;
+  color: var(--gold-dark);
   transition: color 0.25s var(--ease);
 }
 
@@ -659,6 +662,216 @@ ul {
   justify-content: center;
 }
 
+.tour-catalog-teaser {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  padding: 38px;
+  background: #fff;
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+}
+
+.tour-catalog-teaser .section-label {
+  margin-bottom: 8px;
+}
+
+.tour-catalog-teaser .section-heading-lg {
+  margin-bottom: 8px;
+}
+
+.tour-catalog-teaser p {
+  color: var(--ink-600);
+}
+
+.tour-catalog-teaser .btn-gold {
+  flex-shrink: 0;
+}
+
+.legacy-tour-samples {
+  display: none;
+}
+
+.home-featured-tours {
+  display: grid;
+  gap: 48px;
+  margin-top: 52px;
+}
+
+.home-tour-group {
+  min-width: 0;
+}
+
+.home-tour-heading {
+  margin-bottom: 22px;
+  color: var(--ink-900);
+  font-size: clamp(24px, 3vw, 30px);
+  font-weight: 700;
+  text-align: center;
+}
+
+.home-tour-heading em {
+  color: var(--gold-dark);
+  font-style: normal;
+}
+
+.home-tours-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.home-tour-card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--border-warm);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease), border-color 0.3s var(--ease);
+}
+
+.home-tour-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--border-gold);
+  box-shadow: var(--shadow-lg);
+}
+
+.home-tour-card:hover .tour-thumb img {
+  transform: scale(1.06);
+}
+
+.home-tour-card .tour-body {
+  padding: 20px;
+}
+
+.home-tour-date,
+.home-tour-stay,
+.home-tour-route {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: var(--ink-600);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.home-tour-date {
+  margin-bottom: 6px;
+  color: var(--gold-dark);
+  font-weight: 700;
+}
+
+.home-tour-date i,
+.home-tour-stay i,
+.home-tour-route i {
+  flex: 0 0 auto;
+  margin-top: 4px;
+  color: var(--gold-dark);
+}
+
+.home-tour-stay {
+  margin: 0 0 10px;
+  font-weight: 600;
+}
+
+.home-tour-route {
+  min-height: 38px;
+  margin-bottom: 14px;
+  overflow-wrap: anywhere;
+}
+
+.home-tour-prices {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: auto;
+  padding: 11px 6px;
+  background: var(--gold-pale2);
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-sm);
+}
+
+.home-tour-price {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.home-tour-people {
+  display: flex;
+  min-height: 25px;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  color: var(--ink-700);
+}
+
+.home-tour-people i {
+  font-size: 16px;
+}
+
+.home-tour-room-label {
+  color: var(--ink-500);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.home-tour-price strong {
+  color: var(--gold-dark);
+  font-size: 16px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.home-tour-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.home-tour-details {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 10px;
+  color: var(--gold-dark);
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+  background: var(--gold-pale);
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-pill);
+  transition: all 0.2s var(--ease);
+}
+
+.home-tour-details:hover {
+  color: #fff;
+  background: var(--gold);
+  border-color: var(--gold);
+}
+
+.home-tour-contact {
+  min-height: 40px;
+  justify-content: center;
+  padding: 8px 10px;
+  font-size: 12px;
+}
+
+.home-tour-loading {
+  padding: 20px;
+  color: var(--ink-500);
+  text-align: center;
+}
+
 /* ─── TÜRSAB Plaketi (Perfect Overflow & Rounded Border clipping) ── */
 .tursab-card {
   max-width: 860px;
@@ -744,7 +957,7 @@ ul {
 
 .tursab-link:hover {
   background: var(--gold);
-  color: var(--ink-900);
+  color: #fff;
   transform: translateY(-2px);
   box-shadow: var(--shadow-gold);
 }
@@ -966,6 +1179,8 @@ ul {
 .reels-track {
   display: flex;
   gap: 18px;
+  width: max-content;
+  margin: 0 auto;
 }
 
 .reel-card {
@@ -992,7 +1207,7 @@ ul {
   right: 12px;
   background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(6px);
-  color: var(--ink-900);
+  color: var(--gold-dark);
   font-size: 12px;
   font-weight: 700;
   padding: 6px 10px;
@@ -1369,7 +1584,8 @@ ul {
   height: 44px;
   border-radius: 50%;
   background: var(--gold-grad);
-  color: var(--ink-900);
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
   font-weight: 800;
   font-size: 17px;
   display: flex;
@@ -1614,9 +1830,9 @@ ul {
 }
 
 .contact-btn:hover {
-  background: var(--gold);
-  color: var(--ink-900);
-  border-color: var(--gold);
+  background: var(--gold) !important;
+  color: #fff !important;
+  border-color: var(--gold) !important;
 }
 
 .map-frame {
@@ -1770,6 +1986,7 @@ footer {
 }
 
 .footer-brand-name em {
+  margin-left: 0.4em;
   font-style: normal;
   color: var(--gold-dark);
   font-weight: 600;
@@ -1807,6 +2024,10 @@ footer {
 
 /* ─── Responsive Media Queries ───────────────────────────── */
 @media (max-width: 1024px) {
+  .home-tours-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .trip-editorial {
     grid-template-columns: 1fr 1.4fr;
   }
@@ -1823,6 +2044,26 @@ footer {
 @media (max-width: 768px) {
   :root {
     --section-py: 64px;
+  }
+
+  .tour-catalog-teaser {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 26px 22px;
+  }
+
+  .tour-catalog-teaser .section-heading-lg {
+    font-size: 26px;
+  }
+
+  .home-featured-tours {
+    gap: 38px;
+    margin-top: 38px;
+  }
+
+  .home-tours-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
   }
 
   .sub-header {
