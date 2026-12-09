@@ -83,7 +83,8 @@
 
     const actions = element('div', 'home-tour-actions');
     const details = element('a', 'home-tour-details', 'Program detayı');
-    details.href = tour.url;
+    details.href = `program-detaylari/tur-${tour.id}.html`;
+    details.dataset.tourId = String(tour.id);
     const contact = element('a', 'btn-gold home-tour-contact');
     contact.href = `https://wa.me/905434014917?text=${encodeURIComponent(`Merhaba, ${tour.baslik} umre programı hakkında bilgi almak istiyorum.`)}`;
     contact.target = '_blank';

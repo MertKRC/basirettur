@@ -97,7 +97,8 @@
 
     const actions = makeElement('div', 'catalog-actions');
     const details = makeElement('a', 'catalog-action catalog-action-detail', 'Program detayı');
-    details.href = tour.url;
+    details.href = `program-detaylari/tur-${tour.id}.html`;
+    details.dataset.tourId = String(tour.id);
     const inquiry = makeElement('a', 'catalog-action catalog-action-primary');
     inquiry.href = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(`Merhaba, ${tour.baslik} umre programı hakkında bilgi almak istiyorum.`)}`;
     inquiry.target = '_blank';
