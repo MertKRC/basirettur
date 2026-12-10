@@ -315,3 +315,13 @@
     font-size: 20px;
   }
 }
+
+@media (max-width: 768px) {
+  .navbar .program-detail-nav.nav-links {
+    display: none;
+  }
+
+  .navbar .program-detail-nav.nav-links.mobile-open {
+    display: flex;
+  }
+}

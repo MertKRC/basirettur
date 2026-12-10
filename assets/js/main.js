@@ -15,7 +15,7 @@
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
   /* ─── Navbar: scroll style ─────────────────────────── */
-  const navbar = document.getElementById('navbar');
+  const navbar = document.getElementById('navbar') || $('.navbar');
   if (navbar) {
     const update = () => navbar.classList.toggle('scrolled', window.scrollY > 30);
     on(window, 'scroll', update, { passive: true });
@@ -36,8 +36,25 @@
   on(window, 'scroll', updateActive, { passive: true });
 
   /* ─── Mobile menu ─────────────────────────────────── */
-  const burger = document.getElementById('navBurger');
-  const mobileNav = document.getElementById('navLinks');
+  const mobileNav = document.getElementById('navLinks') || $('.program-detail-nav');
+  if (mobileNav) {
+    mobileNav.classList.add('nav-links');
+    if (!mobileNav.id) mobileNav.id = 'navLinks';
+  }
+
+  let burger = document.getElementById('navBurger');
+  if (mobileNav && !burger && mobileNav.classList.contains('program-detail-nav')) {
+    burger = document.createElement('button');
+    burger.className = 'nav-burger';
+    burger.id = 'navBurger';
+    burger.type = 'button';
+    burger.setAttribute('aria-label', 'Menüyü Aç/Kapat');
+    burger.setAttribute('aria-controls', mobileNav.id);
+    burger.setAttribute('aria-expanded', 'false');
+    burger.innerHTML = '<span></span><span></span><span></span>';
+    mobileNav.parentElement.appendChild(burger);
+  }
+
   if (burger && mobileNav) {
     on(burger, 'click', () => {
       const open = mobileNav.classList.toggle('mobile-open');
@@ -52,11 +69,44 @@
       }
     });
     on(document, 'click', e => {
-      if (!navbar.contains(e.target)) {
+      if (navbar && !navbar.contains(e.target)) {
         mobileNav.classList.remove('mobile-open');
         burger.classList.remove('open');
         burger.setAttribute('aria-expanded', 'false');
       }
+    });
+  }
+
+  /* ─── Theme toggle ───────────────────────────────── */
+  const themeToggle = document.createElement('button');
+  themeToggle.className = 'theme-toggle';
+  themeToggle.type = 'button';
+  themeToggle.setAttribute('aria-label', 'Gece modu');
+  themeToggle.title = 'Gece modu: koyu görünümü aç/kapat';
+  themeToggle.innerHTML = '<i class="fa-solid fa-moon" aria-hidden="true"></i>';
+  const themeNav = mobileNav || $('.nav-links');
+  if (themeNav) {
+    themeNav.appendChild(themeToggle);
+    const savedTheme = localStorage.getItem('basiret-theme');
+    if (savedTheme === 'dark') document.documentElement.dataset.theme = 'dark';
+    const themeMeta = $('meta[name="theme-color"]');
+
+    const updateThemeToggle = () => {
+      const isDark = document.documentElement.dataset.theme === 'dark';
+      themeToggle.setAttribute('aria-pressed', String(isDark));
+      themeToggle.setAttribute('aria-label', isDark ? 'Gündüz moduna geç' : 'Gece modunu aç');
+      if (themeMeta) themeMeta.content = isDark ? '#111514' : '#FCFBF7';
+      themeToggle.innerHTML = isDark
+        ? '<i class="fa-solid fa-sun" aria-hidden="true"></i>'
+        : '<i class="fa-solid fa-moon" aria-hidden="true"></i>';
+    };
+
+    updateThemeToggle();
+    on(themeToggle, 'click', () => {
+      const isDark = document.documentElement.dataset.theme !== 'dark';
+      document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
+      localStorage.setItem('basiret-theme', isDark ? 'dark' : 'light');
+      updateThemeToggle();
     });
   }
 
